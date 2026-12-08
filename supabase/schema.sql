@@ -132,9 +132,13 @@ create policy "교사: 채점 저장" on public.submissions for update
   using (public.is_class_teacher(public.assignment_class(assignment_id)))
   with check (public.is_class_teacher(public.assignment_class(assignment_id)));
 
+-- 먼저 낸 학생이 답을 알려 주지 못하게, 문항별 결과는 마감이 지난 뒤에만 보인다.
+-- (마감일이 없으면 바로 보인다)
 create policy "학생: 내 답 조회" on public.answers for select
   using (exists (select 1 from public.submissions s
-    where s.id = submission_id and s.student_id = auth.uid()));
+    join public.assignments a on a.id = s.assignment_id
+    where s.id = submission_id and s.student_id = auth.uid()
+      and (a.due_at is null or a.due_at <= now())));
 create policy "교사: 답 조회" on public.answers for select
   using (exists (select 1 from public.submissions s
     where s.id = submission_id and public.is_class_teacher(public.assignment_class(s.assignment_id))));

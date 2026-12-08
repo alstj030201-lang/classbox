@@ -72,3 +72,24 @@
 - 2026. 12. 9. 오전 12:53:54 | C:\Users\USER\Documents\classbox\CLAUDE.md | 검사 대상 아님
 - 2026. 12. 9. 오전 12:53:54 | C:\Users\USER\.claude\projects\C--Users-USER-Documents-classbox\memory\missing-answer-key-is-error.md | 검사 대상 아님
 - 2026. 12. 9. 오전 12:53:54 | C:\Users\USER\.claude\projects\C--Users-USER-Documents-classbox\memory\MEMORY.md | 검사 대상 아님
+- 2026. 12. 9. 오전 1:01:04 | C:\Users\USER\Documents\classbox\supabase\schema.sql | 검사 대상 아님
+- 2026. 12. 9. 오전 1:01:04 | C:\Users\USER\Documents\classbox\supabase\patch-answers-after-due.sql | 검사 대상 아님
+- 2026. 12. 9. 오전 1:01:04 | C:\Users\USER\Documents\classbox\src\lib\date.ts | ESLint 통과
+- 2026. 12. 9. 오전 1:01:06 | C:\Users\USER\Documents\classbox\src\lib\validators.ts | ESLint 통과
+- 2026. 12. 9. 오전 1:01:08 | C:\Users\USER\Documents\classbox\src\lib\grading.ts | ESLint 통과
+- 2026. 12. 9. 오전 1:01:11 | C:\Users\USER\Documents\classbox\src\app\api\assignments\[id]\submit\route.ts | ESLint 통과
+- 2026. 12. 9. 오전 1:01:13 | C:\Users\USER\Documents\classbox\src\app\student\page.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:01:15 | C:\Users\USER\Documents\classbox\src\app\student\assignments\[id]\page.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:01:18 | C:\Users\USER\Documents\classbox\src\app\student\assignments\[id]\submit-form.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:02:33 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\devtest\submit.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 1:04:22 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\devtest\submit.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 1:04:25 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\devtest\submit.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 1:04:26 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\devtest\submit.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 1:04:29 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\devtest\submit.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 1:04:32 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\devtest\submit.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 1:04:34 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\devtest\submit.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 1:05:25 | C:\Users\USER\Documents\classbox\src\app\api\assignments\[id]\submit\route.ts | ESLint 통과
+- 2026. 12. 9. 오전 1:05:27 | C:\Users\USER\Documents\classbox\src\lib\validators.ts | ESLint 통과
+- 2026. 12. 9. 오전 1:05:29 | C:\Users\USER\Documents\classbox\src\app\student\assignments\[id]\page.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:05:31 | C:\Users\USER\Documents\classbox\src\app\student\assignments\[id]\page.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:05:34 | C:\Users\USER\Documents\classbox\src\app\student\assignments\[id]\page.tsx | ESLint 통과

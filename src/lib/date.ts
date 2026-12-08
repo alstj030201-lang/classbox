@@ -14,6 +14,12 @@ export function isoToKoreaInput(iso: string | null): string {
     .slice(0, 16);
 }
 
+// 마감이 지났는지 서버 시계로 확인한다. 마감일이 없으면 지나지 않은 것으로 본다.
+// 마감 시각이 되는 순간부터 지난 것이다. (schema.sql의 "학생: 내 답 조회"와 같은 기준)
+export function isPastDue(iso: string | null): boolean {
+  return iso !== null && new Date(iso).getTime() <= Date.now();
+}
+
 export function formatDueAt(iso: string | null): string {
   if (!iso) return "마감일 없음";
   return new Intl.DateTimeFormat("ko-KR", {

@@ -136,6 +136,33 @@ export const createAssignmentSchema = updateAssignmentSchema.extend({
     .max(30, "문항은 30개까지 만들 수 있어요."),
 });
 
+// 과제 제출: 문항 id와 답만 받는다. 점수나 정오를 보내도 버려진다.
+export const submitSchema = z.object(
+  {
+    answers: z
+      .array(
+        z.object({
+          questionId: z.uuid("문항을 다시 확인해 주세요."),
+          // 객관식은 보기 번호("1"~"5"), 서술형은 글
+          response: z
+            .string("모든 문항에 답을 해 주세요.")
+            .trim()
+            .min(1, "모든 문항에 답을 해 주세요.")
+            .max(3000, "글은 3000글자까지 쓸 수 있어요.")
+            // DB가 저장하지 못하는 글자로 일부러 저장을 실패시키지 못하게 막는다.
+            .refine(
+              (value) => !value.includes("\u0000") && value.isWellFormed(),
+              "쓸 수 없는 글자가 있어요. 지우고 다시 써 주세요.",
+            ),
+        }),
+        "답을 써 주세요.",
+      )
+      .min(1, "답을 써 주세요.")
+      .max(100, "답이 너무 많아요."),
+  },
+  "답을 써 주세요.",
+);
+
 export const MAX_STUDENTS_PER_REQUEST = 40;
 
 const studentNumber = z
