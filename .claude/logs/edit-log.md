@@ -30,3 +30,21 @@
 - 2026. 12. 9. 오전 12:29:27 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\pgtest\check-patch.mjs | 검사 대상 아님
 - 2026. 12. 9. 오전 12:30:45 | C:\Users\USER\Documents\classbox\supabase\schema.sql | 검사 대상 아님
 - 2026. 12. 9. 오전 12:30:45 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\pgtest\compare.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 12:38:24 | C:\Users\USER\Documents\classbox\src\lib\validators.ts | ESLint 통과
+- 2026. 12. 9. 오전 12:38:27 | C:\Users\USER\Documents\classbox\src\lib\validators.ts | ESLint 통과
+- 2026. 12. 9. 오전 12:38:29 | C:\Users\USER\Documents\classbox\src\lib\validators.ts | ESLint 통과
+- 2026. 12. 9. 오전 12:38:31 | C:\Users\USER\Documents\classbox\src\lib\api.ts | ESLint 통과
+- 2026. 12. 9. 오전 12:38:34 | C:\Users\USER\Documents\classbox\src\app\api\classes\route.ts | ESLint 통과
+- 2026. 12. 9. 오전 12:38:36 | C:\Users\USER\Documents\classbox\src\app\api\classes\[id]\students\route.ts | ESLint 통과
+- 2026. 12. 9. 오전 12:38:38 | C:\Users\USER\Documents\classbox\src\app\teacher\create-class-form.tsx | ESLint 통과
+- 2026. 12. 9. 오전 12:38:41 | C:\Users\USER\Documents\classbox\src\app\teacher\classes\[id]\create-students-form.tsx | ESLint 통과
+- 2026. 12. 9. 오전 12:38:43 | C:\Users\USER\Documents\classbox\src\app\teacher\classes\[id]\page.tsx | ESLint 통과
+- 2026. 12. 9. 오전 12:38:45 | C:\Users\USER\Documents\classbox\src\app\teacher\page.tsx | ESLint 통과
+- 2026. 12. 9. 오전 12:39:32 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\devtest\classes.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 12:39:59 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\devtest\classes.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 12:41:02 | C:\Users\USER\Documents\classbox\src\app\api\classes\[id]\students\route.ts | ESLint 통과
+- 2026. 12. 9. 오전 12:41:04 | C:\Users\USER\Documents\classbox\src\app\api\classes\[id]\students\route.ts | ESLint 통과
+- 2026. 12. 9. 오전 12:41:06 | C:\Users\USER\Documents\classbox\src\app\teacher\classes\[id]\create-students-form.tsx | ESLint 통과
+- 2026. 12. 9. 오전 12:41:09 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\devtest\classes.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 12:41:09 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\devtest\classes.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 12:41:09 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\devtest\classes.mjs | 검사 대상 아님

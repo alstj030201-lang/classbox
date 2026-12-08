@@ -9,3 +9,9 @@
 - [12/8 테스트] 안내받은 /agents 명령이 현재 버전(v2.1.339)에서 제거되어 /list-agents로 대체함
 - [12/8 훅 테스트] page.tsx에 주석 추가를 시켰는데 edit-log.md가 생기지 않음 → /hooks로 확인하니 훅은 정상 등록 → 원인은 Claude가 Edit 도구 대신 셸 명령으로 파일을 수정한 것 → Edit 도구를 쓰라고 명시해 다시 요청
 → Edit 도구로 다시 수정하자 .claude/logs/edit-log.md가 생성되어 훅 작동 확인
+- [12/8 Supabase 연결] Claude Code가 server/client/admin 클라이언트와 proxy.ts를 Write 도구로 생성, 훅 ESLint 전부 통과. CLAUDE.md 규칙에 따라 따로 지시하지 않았는데도 security-reviewer를 자동 실행함 → "지금 고칠 문제 없음, 로그인 API에는 Cache-Control: private, no-store 필요" 보고. 리뷰어 요청대로 .env.local의 anon/service role 키가 바뀌지 않았는지 직접 확인함
+원인: Vercel의 NEXT_PUBLIC_SUPABASE_URL 값 형식 오류 / 해결: URL을 https://...supabase.co 형식으로 고친 뒤 Build Cache 없이 Redeploy
+- [12/9 로그인] Claude가 구현 전 계획(파일 목록, requireRole 방식, 캐시 방지, 오류 문구 통일, 반 코드 소문자 보정)을 먼저 제시 → 계획을 검토해 서비스 롤 키 미사용·DB 미변경을 확인한 뒤 승인
+- [12/9 로그인 오류] 교사 로그인 시 "지금은 로그인할 수 없어요" → 서버 로그의 42501(권한 없음)을 Claude에게 분석시킴 → 원인: 스키마에 RLS 정책만 있고 GRANT가 없었음. 같은 분석에서 "학생도 자기를 담임으로 적어 반을 만들 수 있는" RLS 허점도 발견 → GRANT는 필요한 권한만(anon 제외), classes 정책에는 교사 역할 확인을 추가하도록 직접 범위를 정해 지시함
+- [12/9 학생 계정] Claude가 계획 단계에서 "초기 비밀번호가 같으면 번호만 바꿔 친구 계정에 로그인 가능"이라는 위험을 먼저 알림 → 마감 시간을 고려해 이번엔 안내 문구로 처리하고, 학생별 비밀번호·비밀번호 변경은 개선 과제로 남기기로 직접 결정
+- [12/9 학생 계정] 구현 후 security-reviewer 자동 검토: 높음·중간 없음, 낮음 2건(두 탭 동시 생성 시 정상 학생을 "실패"로 표시하는 문제, 계정 되돌리기 실패 시 추적 어려움)을 보완. 가짜 Supabase 서버로 시험한 뒤 실제 DB에서는 1~2번만 먼저 만들어 확인
