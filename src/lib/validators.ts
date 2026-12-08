@@ -55,6 +55,87 @@ export const createClassSchema = z.object(
   "반 이름과 반 코드를 써 주세요.",
 );
 
+// 과제 수정: 제목, 설명, 마감일만 바꿀 수 있다.
+export const updateAssignmentSchema = z.object(
+  {
+    title: z
+      .string("제목을 써 주세요.")
+      .trim()
+      .min(1, "제목을 써 주세요.")
+      .max(100, "제목은 100글자까지 쓸 수 있어요."),
+    description: z
+      .string("설명을 다시 확인해 주세요.")
+      .trim()
+      .max(2000, "설명은 2000글자까지 쓸 수 있어요."),
+    dueAt: z.iso
+      .datetime({ offset: true, error: "마감일을 다시 확인해 주세요." })
+      // 너무 먼 날짜는 화면에서 읽지 못할 수 있어 막는다.
+      .refine((value) => {
+        const year = new Date(value).getUTCFullYear();
+        return year >= 2000 && year <= 2100;
+      }, "마감일을 다시 확인해 주세요.")
+      .transform((value) => new Date(value).toISOString())
+      .nullable(),
+  },
+  "과제 내용을 써 주세요.",
+);
+
+const questionBase = {
+  prompt: z
+    .string("질문을 써 주세요.")
+    .trim()
+    .min(1, "질문을 써 주세요.")
+    .max(1000, "질문은 1000글자까지 쓸 수 있어요."),
+  points: z
+    .int("배점은 1부터 100까지 숫자로 써 주세요.")
+    .min(1, "배점은 1부터 100까지 숫자로 써 주세요.")
+    .max(100, "배점은 1부터 100까지 숫자로 써 주세요."),
+};
+
+const choiceQuestionSchema = z
+  .object({
+    type: z.literal("choice"),
+    ...questionBase,
+    options: z
+      .array(
+        z
+          .string("보기를 모두 써 주세요.")
+          .trim()
+          .min(1, "보기를 모두 써 주세요.")
+          .max(200, "보기는 200글자까지 쓸 수 있어요."),
+        "보기를 써 주세요.",
+      )
+      .min(2, "보기는 2개보다 적으면 안 돼요.")
+      .max(5, "보기는 5개까지 쓸 수 있어요."),
+    // 정답 보기 번호 (1부터 시작)
+    answer: z.int("정답을 골라 주세요.").min(1, "정답을 골라 주세요."),
+  })
+  .refine((q) => q.answer <= q.options.length, "정답을 골라 주세요.")
+  .refine(
+    (q) => new Set(q.options).size === q.options.length,
+    "똑같은 보기가 있어요. 서로 다르게 써 주세요.",
+  );
+
+const essayQuestionSchema = z.object({
+  type: z.literal("essay"),
+  ...questionBase,
+});
+
+export const createAssignmentSchema = updateAssignmentSchema.extend({
+  classId: z.uuid("반을 찾을 수 없어요."),
+  questions: z
+    .array(
+      z.discriminatedUnion(
+        "type",
+        [choiceQuestionSchema, essayQuestionSchema],
+        "문항 종류를 골라 주세요.",
+      ),
+      "문항을 만들어 주세요.",
+    )
+    .min(1, "문항을 1개 이상 만들어 주세요.")
+    .max(30, "문항은 30개까지 만들 수 있어요."),
+});
+
 export const MAX_STUDENTS_PER_REQUEST = 40;
 
 const studentNumber = z

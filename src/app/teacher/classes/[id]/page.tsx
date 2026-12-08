@@ -1,9 +1,17 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { requireRole } from "@/lib/auth";
+import { formatDueAt } from "@/lib/date";
 import { createClient } from "@/lib/supabase/server";
 import { idSchema } from "@/lib/validators";
 import { CreateStudentsForm } from "./create-students-form";
+
+type AssignmentRow = {
+  id: string;
+  title: string;
+  due_at: string | null;
+  submissions: { count: number }[];
+};
 
 export default function ClassPage({ params }: PageProps<"/teacher/classes/[id]">) {
   return (
@@ -34,15 +42,27 @@ async function ClassDetail({ id }: { id: string }) {
   if (error) throw new Error("반을 불러오지 못했습니다.", { cause: error });
   if (!classRow) return <ClassNotFound />;
 
-  const { data: students, error: studentsError } = await supabase
-    .from("profiles")
-    .select("id, student_no, display_name")
-    .eq("class_id", classRow.id)
-    .eq("role", "student")
-    .order("student_no");
-  if (studentsError) {
-    throw new Error("학생 목록을 불러오지 못했습니다.", { cause: studentsError });
+  const [studentResult, assignmentResult] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("id, student_no, display_name")
+      .eq("class_id", classRow.id)
+      .eq("role", "student")
+      .order("student_no"),
+    supabase
+      .from("assignments")
+      .select("id, title, due_at, submissions(count)")
+      .eq("class_id", classRow.id)
+      .order("created_at", { ascending: false })
+      .returns<AssignmentRow[]>(),
+  ]);
+  if (studentResult.error || assignmentResult.error) {
+    throw new Error("학생과 과제 목록을 불러오지 못했습니다.", {
+      cause: studentResult.error ?? assignmentResult.error,
+    });
   }
+  const students = studentResult.data;
+  const assignments = assignmentResult.data;
 
   return (
     <>
@@ -52,6 +72,38 @@ async function ClassDetail({ id }: { id: string }) {
           반 코드: <strong>{classRow.code}</strong>
         </p>
       </div>
+
+      <section className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-xl font-bold">과제 ({assignments.length}개)</h2>
+          <Link
+            href={`/teacher/assignments/new?classId=${classRow.id}`}
+            className="flex min-h-12 items-center rounded-lg bg-blue-700 px-4 font-semibold text-white"
+          >
+            과제 만들기
+          </Link>
+        </div>
+        {assignments.length === 0 ? (
+          <p>아직 과제가 없어요.</p>
+        ) : (
+          <ul className="flex flex-col gap-2">
+            {assignments.map((assignment) => (
+              <li key={assignment.id}>
+                <Link
+                  href={`/teacher/assignments/${assignment.id}`}
+                  className="flex flex-col gap-1 rounded-lg border border-zinc-400 p-4"
+                >
+                  <span className="font-semibold break-words">{assignment.title}</span>
+                  <span className="text-sm">
+                    마감일: {formatDueAt(assignment.due_at)} · 낸 학생:{" "}
+                    {assignment.submissions[0]?.count ?? 0}명
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-bold">학생 목록 ({students.length}명)</h2>
