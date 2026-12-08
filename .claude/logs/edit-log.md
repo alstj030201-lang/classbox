@@ -120,3 +120,5 @@
 - 2026. 12. 9. 오전 1:18:28 | C:\Users\USER\Documents\classbox\src\app\teacher\submissions\[id]\grade-form.tsx | ESLint 통과
 - 2026. 12. 9. 오전 1:18:30 | C:\Users\USER\Documents\classbox\src\app\teacher\submissions\[id]\grade-form.tsx | ESLint 통과
 - 2026. 12. 9. 오전 1:18:32 | C:\Users\USER\Documents\classbox\src\app\teacher\submissions\[id]\grade-form.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:27:04 | C:\Users\USER\Documents\classbox\README.md | 검사 대상 아님
+- 2026. 12. 9. 오전 1:28:56 | C:\Users\USER\Documents\classbox\docs\AI_LOG.md | 검사 대상 아님
