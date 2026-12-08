@@ -1,3 +1,7 @@
 - 2026. 12. 8. 오후 9:18:51 | C:\Users\USER\Documents\classbox\src\app\page.tsx | ESLint 통과
 - 2026. 12. 8. 오후 9:19:04 | C:\Users\USER\.claude\projects\C--Users-USER-Documents-classbox\memory\use-edit-tool-for-hooks.md | 검사 대상 아님
 - 2026. 12. 8. 오후 9:19:04 | C:\Users\USER\.claude\projects\C--Users-USER-Documents-classbox\memory\MEMORY.md | 검사 대상 아님
+- 2026. 12. 8. 오후 11:47:58 | C:\Users\USER\Documents\classbox\src\lib\supabase\server.ts | ESLint 통과
+- 2026. 12. 8. 오후 11:48:01 | C:\Users\USER\Documents\classbox\src\lib\supabase\client.ts | ESLint 통과
+- 2026. 12. 8. 오후 11:48:03 | C:\Users\USER\Documents\classbox\src\lib\supabase\admin.ts | ESLint 통과
+- 2026. 12. 8. 오후 11:48:06 | C:\Users\USER\Documents\classbox\src\proxy.ts | ESLint 통과
