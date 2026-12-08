@@ -69,9 +69,15 @@ language sql stable security definer set search_path = public as $$
   select class_id from public.profiles where id = auth.uid()
 $$;
 
+create or replace function public.is_teacher() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.profiles where id = auth.uid() and role = 'teacher')
+$$;
+
 create or replace function public.is_class_teacher(cid uuid) returns boolean
 language sql stable security definer set search_path = public as $$
-  select exists (select 1 from public.classes where id = cid and teacher_id = auth.uid())
+  select public.is_teacher()
+    and exists (select 1 from public.classes where id = cid and teacher_id = auth.uid())
 $$;
 
 create or replace function public.assignment_class(aid uuid) returns uuid
@@ -90,7 +96,8 @@ alter table public.answers     enable row level security;
 
 -- ========== 4. 정책 ==========
 create policy "교사: 내 반 관리" on public.classes for all
-  using (teacher_id = auth.uid()) with check (teacher_id = auth.uid());
+  using (teacher_id = auth.uid() and public.is_teacher())
+  with check (teacher_id = auth.uid() and public.is_teacher());
 create policy "학생: 내 반 조회" on public.classes for select
   using (id = public.my_class_id());
 
@@ -136,3 +143,33 @@ create policy "교사: 서술형 채점" on public.answers for update
     where s.id = submission_id and public.is_class_teacher(public.assignment_class(s.assignment_id))))
   with check (exists (select 1 from public.submissions s
     where s.id = submission_id and public.is_class_teacher(public.assignment_class(s.assignment_id))));
+
+-- ========== 5. 권한(GRANT) ==========
+-- GRANT는 "이 테이블을 쓸 수 있는가", 위의 RLS 정책은 "어떤 행을 쓸 수 있는가"를 정한다.
+-- 테이블이나 함수를 새로 만들면 여기에도 추가한다.
+
+-- 자동으로 주어진 권한이 있으면 먼저 거둔다. anon(로그인 전)에는 아무 권한도 주지 않는다.
+revoke all on public.classes, public.profiles, public.assignments, public.questions,
+  public.answer_keys, public.submissions, public.answers from anon, authenticated;
+revoke execute on function public.my_class_id(), public.is_teacher(),
+  public.is_class_teacher(uuid), public.assignment_class(uuid) from public, anon;
+
+grant usage on schema public to authenticated, service_role;
+
+-- 로그인한 사용자 (실제로 볼 수 있는 행은 RLS가 정한다)
+grant select on public.profiles to authenticated;
+grant select, insert, update, delete on public.classes to authenticated;
+grant select, insert, update, delete on public.assignments to authenticated;
+grant select, insert, update, delete on public.questions to authenticated;
+grant select, insert, update, delete on public.answer_keys to authenticated;
+-- 제출은 서버 API(service_role)가 저장한다. 교사는 채점 칸만 고칠 수 있다.
+grant select, update (total_score, status) on public.submissions to authenticated;
+grant select, update (score, feedback) on public.answers to authenticated;
+
+-- RLS 정책이 부르는 함수
+grant execute on function public.my_class_id(), public.is_teacher(),
+  public.is_class_teacher(uuid), public.assignment_class(uuid) to authenticated;
+
+-- 서버 API 전용 (RLS를 무시하므로 src/lib/supabase/admin.ts에서만 쓴다)
+grant select, insert, update, delete on public.classes, public.profiles, public.assignments,
+  public.questions, public.answer_keys, public.submissions, public.answers to service_role;

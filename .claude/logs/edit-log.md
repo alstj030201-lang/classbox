@@ -5,3 +5,28 @@
 - 2026. 12. 8. 오후 11:48:01 | C:\Users\USER\Documents\classbox\src\lib\supabase\client.ts | ESLint 통과
 - 2026. 12. 8. 오후 11:48:03 | C:\Users\USER\Documents\classbox\src\lib\supabase\admin.ts | ESLint 통과
 - 2026. 12. 8. 오후 11:48:06 | C:\Users\USER\Documents\classbox\src\proxy.ts | ESLint 통과
+- 2026. 12. 9. 오전 12:11:55 | C:\Users\USER\Documents\classbox\src\lib\validators.ts | ESLint 통과
+- 2026. 12. 9. 오전 12:11:58 | C:\Users\USER\Documents\classbox\src\lib\auth.ts | ESLint 통과
+- 2026. 12. 9. 오전 12:12:01 | C:\Users\USER\Documents\classbox\src\app\api\auth\login\route.ts | ESLint 통과
+- 2026. 12. 9. 오전 12:12:04 | C:\Users\USER\Documents\classbox\src\app\api\auth\logout\route.ts | ESLint 통과
+- 2026. 12. 9. 오전 12:12:07 | C:\Users\USER\Documents\classbox\src\app\login\login-form.tsx | ESLint 통과
+- 2026. 12. 9. 오전 12:12:11 | C:\Users\USER\Documents\classbox\src\app\login\page.tsx | ESLint 통과
+- 2026. 12. 9. 오전 12:12:14 | C:\Users\USER\Documents\classbox\src\components\logout-button.tsx | ESLint 통과
+- 2026. 12. 9. 오전 12:12:17 | C:\Users\USER\Documents\classbox\src\app\teacher\page.tsx | ESLint 통과
+- 2026. 12. 9. 오전 12:12:20 | C:\Users\USER\Documents\classbox\src\app\student\page.tsx | ESLint 통과
+- 2026. 12. 9. 오전 12:12:30 | C:\Users\USER\Documents\classbox\src\app\page.tsx | ESLint 통과
+- 2026. 12. 9. 오전 12:12:33 | C:\Users\USER\Documents\classbox\src\app\layout.tsx | ESLint 통과
+- 2026. 12. 9. 오전 12:12:36 | C:\Users\USER\Documents\classbox\src\app\layout.tsx | ESLint 통과
+- 2026. 12. 9. 오전 12:14:13 | C:\Users\USER\Documents\classbox\src\app\api\auth\login\route.ts | ESLint 통과
+- 2026. 12. 9. 오전 12:17:20 | C:\Users\USER\Documents\classbox\supabase\schema.sql | 검사 대상 아님
+- 2026. 12. 9. 오전 12:17:20 | C:\Users\USER\Documents\classbox\supabase\schema.sql | 검사 대상 아님
+- 2026. 12. 9. 오전 12:17:20 | C:\Users\USER\Documents\classbox\supabase\schema.sql | 검사 대상 아님
+- 2026. 12. 9. 오전 12:17:21 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\pgtest\migration.sql | 검사 대상 아님
+- 2026. 12. 9. 오전 12:17:21 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\pgtest\test.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 12:23:13 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\devtest\run.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 12:26:01 | C:\Users\USER\Documents\classbox\src\lib\supabase\server.ts | ESLint 통과
+- 2026. 12. 9. 오전 12:26:03 | C:\Users\USER\Documents\classbox\src\lib\supabase\server.ts | ESLint 통과
+- 2026. 12. 9. 오전 12:29:27 | C:\Users\USER\Documents\classbox\supabase\patch-grants.sql | 검사 대상 아님
+- 2026. 12. 9. 오전 12:29:27 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\pgtest\check-patch.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 12:30:45 | C:\Users\USER\Documents\classbox\supabase\schema.sql | 검사 대상 아님
+- 2026. 12. 9. 오전 12:30:45 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\pgtest\compare.mjs | 검사 대상 아님
