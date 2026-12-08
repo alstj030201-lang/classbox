@@ -15,6 +15,16 @@ type Question = {
   points: number;
 };
 
+type Submission = {
+  id: string;
+  student_id: string;
+  auto_score: number;
+  total_score: number | null;
+  status: "submitted" | "graded";
+};
+
+type Student = { id: string; student_no: number; display_name: string };
+
 export default function AssignmentPage({
   params,
 }: PageProps<"/teacher/assignments/[id]">) {
@@ -44,7 +54,7 @@ async function AssignmentDetail({ id }: { id: string }) {
   if (!assignment) return <AssignmentNotFound />;
 
   // 여기부터는 담임 확인이 끝난 뒤다. 정답(answer_keys)은 이 화면에서만 읽는다.
-  const [questionResult, submissionResult] = await Promise.all([
+  const [questionResult, submissionResult, studentResult] = await Promise.all([
     supabase
       .from("questions")
       .select("id, order_no, type, prompt, options, points")
@@ -53,12 +63,20 @@ async function AssignmentDetail({ id }: { id: string }) {
       .returns<Question[]>(),
     supabase
       .from("submissions")
-      .select("id", { count: "exact", head: true })
-      .eq("assignment_id", assignment.id),
+      .select("id, student_id, auto_score, total_score, status")
+      .eq("assignment_id", assignment.id)
+      .returns<Submission[]>(),
+    supabase
+      .from("profiles")
+      .select("id, student_no, display_name")
+      .eq("class_id", assignment.class_id)
+      .eq("role", "student")
+      .order("student_no")
+      .returns<Student[]>(),
   ]);
-  if (questionResult.error || submissionResult.error) {
+  if (questionResult.error || submissionResult.error || studentResult.error) {
     throw new Error("과제 내용을 불러오지 못했습니다.", {
-      cause: questionResult.error ?? submissionResult.error,
+      cause: questionResult.error ?? submissionResult.error ?? studentResult.error,
     });
   }
   const questions = questionResult.data;
@@ -74,7 +92,7 @@ async function AssignmentDetail({ id }: { id: string }) {
     throw new Error("정답을 불러오지 못했습니다.", { cause: answerError });
   }
   const answers = new Map(answerKeys.map((key) => [key.question_id, key.answer]));
-  const submissionCount = submissionResult.count ?? 0;
+  const submissionCount = submissionResult.data.length;
 
   return (
     <>
@@ -100,6 +118,12 @@ async function AssignmentDetail({ id }: { id: string }) {
         description={assignment.description}
         dueAt={assignment.due_at}
         submissionCount={submissionCount}
+      />
+
+      <SubmissionTable
+        students={studentResult.data}
+        submissions={submissionResult.data}
+        hasEssay={questions.some((question) => question.type === "essay")}
       />
 
       <section className="flex flex-col gap-4">
@@ -141,6 +165,81 @@ async function AssignmentDetail({ id }: { id: string }) {
         </ol>
       </section>
     </>
+  );
+}
+
+// 넓은 화면에서는 표, 좁은 화면에서는 학생별 카드로 보인다.
+function SubmissionTable({
+  students,
+  submissions,
+  hasEssay,
+}: {
+  students: Student[];
+  submissions: Submission[];
+  hasEssay: boolean;
+}) {
+  const byStudent = new Map(submissions.map((s) => [s.student_id, s]));
+  const headers = ["학생", "제출", "객관식", "최종 점수", "상태", "채점"];
+
+  return (
+    <section className="flex flex-col gap-3">
+      <h2 className="text-xl font-bold">제출 현황</h2>
+      {students.length === 0 ? (
+        <p>아직 반에 학생이 없어요.</p>
+      ) : (
+        <table className="block w-full text-left sm:table">
+          <thead className="hidden sm:table-header-group">
+            <tr className="border-b border-zinc-400">
+              {headers.map((header) => (
+                <th key={header} scope="col" className="py-2 pr-2">
+                  {header}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="flex flex-col gap-2 sm:table-row-group">
+            {students.map((student) => {
+              const submission = byStudent.get(student.id);
+              const graded = submission?.status === "graded";
+              const cells = [
+                `${student.student_no}번 ${student.display_name}`,
+                submission ? "냄" : "안 냄",
+                submission ? `${submission.auto_score}점` : "-",
+                graded ? `${submission.total_score}점` : "-",
+                !submission ? "미제출" : graded ? "채점 완료" : "채점 대기",
+                submission ? (
+                  <Link
+                    key="grade"
+                    href={`/teacher/submissions/${submission.id}`}
+                    className="inline-flex min-h-11 items-center rounded-lg border border-zinc-400 px-3 font-semibold"
+                  >
+                    {hasEssay || !graded ? "채점하기" : "답 보기"}
+                  </Link>
+                ) : (
+                  "-"
+                ),
+              ];
+              return (
+                <tr
+                  key={student.id}
+                  className="block rounded-lg border border-zinc-400 p-3 sm:table-row sm:border-0 sm:border-b sm:border-zinc-300"
+                >
+                  {cells.map((cell, index) => (
+                    <td
+                      key={headers[index]}
+                      className="flex items-center justify-between gap-4 py-1 sm:table-cell sm:py-2 sm:pr-2"
+                    >
+                      <span className="shrink-0 text-sm sm:hidden">{headers[index]}</span>
+                      <span className="min-w-0 break-words">{cell}</span>
+                    </td>
+                  ))}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      )}
+    </section>
   );
 }
 

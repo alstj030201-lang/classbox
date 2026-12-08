@@ -136,6 +136,36 @@ export const createAssignmentSchema = updateAssignmentSchema.extend({
     .max(30, "문항은 30개까지 만들 수 있어요."),
 });
 
+// DB(text)가 저장하지 못하는 글자가 없는지 확인한다.
+function isStorable(value: string) {
+  return !value.includes("\u0000") && value.isWellFormed();
+}
+const UNSTORABLE_MESSAGE = "쓸 수 없는 글자가 있어요. 지우고 다시 써 주세요.";
+
+// 서술형 채점: 점수가 null이면 아직 채점하지 않은 것이다. 배점을 넘는지는 API에서 확인한다.
+export const gradeSchema = z.object(
+  {
+    grades: z
+      .array(
+        z.object({
+          questionId: z.uuid("문항을 다시 확인해 주세요."),
+          score: z
+            .int("점수는 0부터 숫자로 써 주세요.")
+            .min(0, "점수는 0부터 숫자로 써 주세요.")
+            .nullable(),
+          feedback: z
+            .string("피드백을 다시 확인해 주세요.")
+            .trim()
+            .max(1000, "피드백은 1000글자까지 쓸 수 있어요.")
+            .refine(isStorable, UNSTORABLE_MESSAGE),
+        }),
+        "점수를 써 주세요.",
+      )
+      .max(100, "문항이 너무 많아요."),
+  },
+  "점수를 써 주세요.",
+);
+
 // 과제 제출: 문항 id와 답만 받는다. 점수나 정오를 보내도 버려진다.
 export const submitSchema = z.object(
   {
@@ -149,11 +179,8 @@ export const submitSchema = z.object(
             .trim()
             .min(1, "모든 문항에 답을 해 주세요.")
             .max(3000, "글은 3000글자까지 쓸 수 있어요.")
-            // DB가 저장하지 못하는 글자로 일부러 저장을 실패시키지 못하게 막는다.
-            .refine(
-              (value) => !value.includes("\u0000") && value.isWellFormed(),
-              "쓸 수 없는 글자가 있어요. 지우고 다시 써 주세요.",
-            ),
+            // 일부러 저장을 실패시키지 못하게 막는다.
+            .refine(isStorable, UNSTORABLE_MESSAGE),
         }),
         "답을 써 주세요.",
       )

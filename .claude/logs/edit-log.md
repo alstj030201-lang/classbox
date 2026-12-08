@@ -93,3 +93,30 @@
 - 2026. 12. 9. 오전 1:05:29 | C:\Users\USER\Documents\classbox\src\app\student\assignments\[id]\page.tsx | ESLint 통과
 - 2026. 12. 9. 오전 1:05:31 | C:\Users\USER\Documents\classbox\src\app\student\assignments\[id]\page.tsx | ESLint 통과
 - 2026. 12. 9. 오전 1:05:34 | C:\Users\USER\Documents\classbox\src\app\student\assignments\[id]\page.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:12:30 | C:\Users\USER\Documents\classbox\src\lib\validators.ts | ESLint 통과
+- 2026. 12. 9. 오전 1:12:32 | C:\Users\USER\Documents\classbox\src\lib\validators.ts | ESLint 통과
+- 2026. 12. 9. 오전 1:12:35 | C:\Users\USER\Documents\classbox\src\app\api\submissions\[id]\grade\route.ts | ESLint 통과
+- 2026. 12. 9. 오전 1:12:37 | C:\Users\USER\Documents\classbox\src\app\teacher\submissions\[id]\page.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:12:39 | C:\Users\USER\Documents\classbox\src\app\teacher\submissions\[id]\grade-form.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:12:42 | C:\Users\USER\Documents\classbox\src\app\teacher\assignments\[id]\page.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:12:44 | C:\Users\USER\Documents\classbox\src\app\teacher\assignments\[id]\page.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:12:47 | C:\Users\USER\Documents\classbox\src\app\teacher\assignments\[id]\page.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:12:49 | C:\Users\USER\Documents\classbox\src\app\teacher\assignments\[id]\page.tsx | ESLint 오류 → Claude에게 전달
+- 2026. 12. 9. 오전 1:12:51 | C:\Users\USER\Documents\classbox\src\app\teacher\assignments\[id]\page.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:12:54 | C:\Users\USER\Documents\classbox\src\app\teacher\assignments\[id]\page.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:14:22 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\devtest\grade.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 1:16:39 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\devtest\grade.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 1:16:41 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\devtest\grade.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 1:16:46 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\devtest\grade.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 1:16:52 | C:\Users\USER\AppData\Local\Temp\claude\84d9ae85144aecc7\cc23f3f4-2a23-4c30-bf41-94c644d8d185\scratchpad\devtest\grade.mjs | 검사 대상 아님
+- 2026. 12. 9. 오전 1:18:09 | C:\Users\USER\Documents\classbox\src\app\api\submissions\[id]\grade\route.ts | ESLint 통과
+- 2026. 12. 9. 오전 1:18:11 | C:\Users\USER\Documents\classbox\src\app\api\submissions\[id]\grade\route.ts | ESLint 통과
+- 2026. 12. 9. 오전 1:18:13 | C:\Users\USER\Documents\classbox\src\app\teacher\submissions\[id]\grade-form.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:18:16 | C:\Users\USER\Documents\classbox\src\app\teacher\submissions\[id]\grade-form.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:18:18 | C:\Users\USER\Documents\classbox\src\app\teacher\submissions\[id]\grade-form.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:18:20 | C:\Users\USER\Documents\classbox\src\app\teacher\submissions\[id]\grade-form.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:18:23 | C:\Users\USER\Documents\classbox\src\app\teacher\submissions\[id]\grade-form.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:18:25 | C:\Users\USER\Documents\classbox\src\app\teacher\submissions\[id]\grade-form.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:18:28 | C:\Users\USER\Documents\classbox\src\app\teacher\submissions\[id]\grade-form.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:18:30 | C:\Users\USER\Documents\classbox\src\app\teacher\submissions\[id]\grade-form.tsx | ESLint 통과
+- 2026. 12. 9. 오전 1:18:32 | C:\Users\USER\Documents\classbox\src\app\teacher\submissions\[id]\grade-form.tsx | ESLint 통과
